@@ -1,0 +1,1 @@
+"""Real Catapult adapter."""
