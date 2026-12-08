@@ -72,13 +72,6 @@ def coach_message(athletes: list[Athlete], issues: list[Issue], sender: str) -> 
         parts.append("\n".join(["I can't add these athletes until I hear back from you:", *needed]))
     if to_check:
         parts.append("\n".join(["These are good to go, but can you help me with a few details?", *to_check]))
-    unfinished = sum(issue.field == "Role" and issue.level == "WARNING" for issue in issues)
-    if unfinished:
-        parts.append(
-            "Heads up: the Men's Cross Country role doesn't have data permissions in AMS yet. "
-            f"That affects {_count(unfinished, 'athlete', 'athletes')}, and there's nothing you "
-            "need to do."
-        )
     if needed or to_check:
         parts.append("Just reply here whenever you get a chance.")
     parts.append(f"Thanks!\n{sender}")

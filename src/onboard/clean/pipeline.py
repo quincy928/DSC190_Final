@@ -9,8 +9,6 @@ from onboard.clean import normalize
 from onboard.clean.groups import group_gender, normalize_alias, resolve_group
 from onboard.models import Athlete, Issue
 
-UNFINISHED_ROLE_GROUP = "Men's Cross Country_Current"
-
 
 def _group_problem(value: str, problem: str, reason: str) -> Issue:
     """Describe why a group could not be resolved."""
@@ -66,12 +64,6 @@ def check_group(value: str, sex: str, tables: GroupTables) -> tuple[str, list[Is
             "Sex", "ERROR", f"Sex is {sex} but the group is {group}",
             "Confirm with the coach which is correct",
             f'sex says {sex} but the team says "{value}", which one is right?',
-        )  # fmt: skip
-        issues.append(issue)
-    if group == UNFINISHED_ROLE_GROUP:
-        issue = Issue(
-            "Role", "WARNING", "The \"Men's Cross Country\" role has no data permissions yet",
-            "Add data permissions to the role in AMS",
         )  # fmt: skip
         issues.append(issue)
     return group, issues

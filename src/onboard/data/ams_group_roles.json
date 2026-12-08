@@ -9,7 +9,7 @@
       "Track & Field is nested one level deeper than other sports: TRACK & FIELD > Sprints & Jumps_Current / Throws_Current > Men's/Women's leaf. Never assign 'Sprints & Jumps_Current' or 'Throws_Current' directly (see 'non_assignable_parents').",
       "Distance runners live under CROSS COUNTRY, not TRACK & FIELD, but carry both 'Cross Country' and 'Track & Field' roles (all distance runners run XC).",
       "Throwers carry both 'Track & Field' and 'Throws'. Sprints & Jumps have no event-group role; they get 'Track & Field' only.",
-      "'Men's Cross Country' role is a placeholder created 2026-12-08 to mirror 'Women's Cross Country'; it has no data permissions yet.",
+      "'Men's Cross Country' role was created 2026-12-08 to mirror 'Women's Cross Country'.",
       "Fencing and Swim use one shared role for men and women ('Fencing', 'Swim').",
       "Concussion_Current and Post-Op_Current are medical-status groups, assigned by hand. The CLI must never assign them."
     ],

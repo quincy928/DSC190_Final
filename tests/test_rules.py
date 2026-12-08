@@ -85,7 +85,6 @@ def test_repeated_email_is_an_error_on_the_later_row() -> None:
         ({"dob": "1990-03-14"}, "Date of Birth"),
         ({"phone": "555-0102"}, "Phone number"),
         ({"group": "womens socer"}, "Group"),
-        ({"sex": "Male", "group": "mxc"}, "Role"),
     ],
 )
 def test_warning_rules_keep_the_row(change: dict[str, str], field: str) -> None:

@@ -73,7 +73,7 @@ Running `uv run onboard clean examples/roster.csv --out out/` prints:
 Rows in:      29
 Uploadable:   12
 Errors:       16
-Warnings:     10
+Warnings:      9
 Fixes:        79
 Files written to out
 ```

@@ -71,7 +71,6 @@ Resolution follows `lookup_order` in `ams_group_aliases.json`.
 | Resolves to an excluded group (Concussion_Current, Post-Op_Current) | ERROR | Medical-status groups are assigned by hand |
 | Resolves to a non-assignable parent | ERROR | Pick the Men's/Women's leaf group |
 | Roster has its own Role values | FIX | Ignore them; roles always come from the group |
-| Group is Men's Cross Country_Current | WARNING | The "Men's Cross Country" role has no data permissions yet |
 
 Output invariants, checked on every row of `cleaned.csv`:
 
