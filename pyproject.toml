@@ -17,7 +17,7 @@ onboard = "onboard.cli:app"
 requires = ["uv_build>=0.13.13,<0.14.0"]
 build-backend = "uv_build"
 
-# uv_build ships every file inside the module, so src/onboard/data/sports.txt is
+# uv_build ships every file inside the module, so the files in src/onboard/data are
 # package data without extra include rules.
 [tool.uv.build-backend]
 module-name = "onboard"

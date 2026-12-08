@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "source": "ucsd.smartabase.com/tritons admin, ALL ICA ATHLETES > *_Current groups",
+    "updated": "2026-12-08",
+    "base_role": "All ICA Athletes",
+    "notes": [
+      "Every ICA athlete gets the role 'All ICA Athletes' (exact casing; the group is 'ALL ICA ATHLETES', the role is not).",
+      "Keys under 'groups' are LEAF groups only. Athletes are always placed in a leaf group, never in a parent.",
+      "Track & Field is nested one level deeper than other sports: TRACK & FIELD > Sprints & Jumps_Current / Throws_Current > Men's/Women's leaf. Never assign 'Sprints & Jumps_Current' or 'Throws_Current' directly (see 'non_assignable_parents').",
+      "Distance runners live under CROSS COUNTRY, not TRACK & FIELD, but carry both 'Cross Country' and 'Track & Field' roles (all distance runners run XC).",
+      "Throwers carry both 'Track & Field' and 'Throws'. Sprints & Jumps have no event-group role; they get 'Track & Field' only.",
+      "'Men's Cross Country' role is a placeholder created 2026-12-08 to mirror 'Women's Cross Country'; it has no data permissions yet.",
+      "Fencing and Swim use one shared role for men and women ('Fencing', 'Swim').",
+      "Concussion_Current and Post-Op_Current are medical-status groups, assigned by hand. The CLI must never assign them."
+    ],
+    "non_assignable_parents": ["Sprints & Jumps_Current", "Throws_Current"],
+    "excluded_groups": ["Concussion_Current", "Post-Op_Current"]
+  },
+  "groups": {
+    "Baseball_Current":                 ["All ICA Athletes", "Baseball"],
+    "Softball_Current":                 ["All ICA Athletes", "Softball"],
+    "Golf_Current":                     ["All ICA Athletes", "Golf"],
+
+    "Men's Basketball_Current":         ["All ICA Athletes", "Men's Basketball"],
+    "Women's Basketball_Current":       ["All ICA Athletes", "Women's Basketball"],
+
+    "Men's Cross Country_Current":      ["All ICA Athletes", "Cross Country", "Men's Cross Country", "Track & Field"],
+    "Women's Cross Country_Current":    ["All ICA Athletes", "Cross Country", "Women's Cross Country", "Track & Field"],
+
+    "Men's Sprints & Jumps_Current":    ["All ICA Athletes", "Track & Field"],
+    "Women's Sprints & Jumps_Current":  ["All ICA Athletes", "Track & Field"],
+    "Men's Throws_Current":             ["All ICA Athletes", "Track & Field", "Throws"],
+    "Women's Throws_Current":           ["All ICA Athletes", "Track & Field", "Throws"],
+
+    "Men's Fencing_Current":            ["All ICA Athletes", "Fencing"],
+    "Women's Fencing_Current":          ["All ICA Athletes", "Fencing"],
+
+    "Men's Rowing_Current":             ["All ICA Athletes", "Men's Rowing"],
+    "Women's Rowing_Current":           ["All ICA Athletes", "Women's Rowing"],
+
+    "Men's Soccer_Current":             ["All ICA Athletes", "Men's Soccer"],
+    "Women's Soccer_Current":           ["All ICA Athletes", "Women's Soccer"],
+
+    "Men's Swim_Current":               ["All ICA Athletes", "Swim"],
+    "Women's Swim_Current":             ["All ICA Athletes", "Swim"],
+
+    "Men's Tennis_Current":             ["All ICA Athletes", "Men's Tennis"],
+    "Women's Tennis_Current":           ["All ICA Athletes", "Women's Tennis"],
+
+    "Men's Volleyball_Current":         ["All ICA Athletes", "Men's Volleyball"],
+    "Women's Volleyball_Current":       ["All ICA Athletes", "Women's Volleyball"],
+
+    "Men's Water Polo_Current":         ["All ICA Athletes", "Men's Water Polo"],
+    "Women's Water Polo_Current":       ["All ICA Athletes", "Women's Water Polo"]
+  }
+}
