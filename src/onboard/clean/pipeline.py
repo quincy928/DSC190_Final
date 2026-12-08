@@ -162,7 +162,7 @@ def clean_roster(
                 add(
                     "Email Address", "ERROR", f"Same email as row {first_row}",
                     "Confirm whether it's a duplicate athlete or a typo",
-                    f"{athlete.email} is also on row {first_row}, is this a duplicate or a typo?",
+                    f"their email ({athlete.email}) is also on row {first_row}, is this a duplicate or a typo?",
                 )  # fmt: skip
             elif other is not athlete and all(person):
                 add(

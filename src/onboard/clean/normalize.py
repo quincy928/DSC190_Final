@@ -103,7 +103,7 @@ def check_email(value: str) -> Result:
         issue = Issue(
             field, "ERROR", f'"{value}" is not a valid email',
             "Ask the coach to confirm the address",
-            f'"{value}" isn\'t a working email, what should it be?',
+            f'"{value}" isn\'t a valid email, what should it be?',
         )  # fmt: skip
         return email, [issue]
     user, _, domain = email.partition("@")
