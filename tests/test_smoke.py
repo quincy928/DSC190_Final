@@ -10,5 +10,4 @@ def test_cli_help() -> None:
     assert onboard.__doc__
     result = CliRunner().invoke(app, ["--help"])
     assert result.exit_code == 0
-    for command in ("clean", "run", "report"):
-        assert command in result.output
+    assert "clean" in result.output

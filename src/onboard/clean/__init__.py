@@ -1,1 +1,1 @@
-"""Roster cleaning: normalization, sport matching, and validation (never imports platforms)."""
+"""Pure roster-cleaning functions: no file access and no printing."""
