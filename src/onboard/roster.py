@@ -1,6 +1,7 @@
 """Read coach rosters."""
 
 import csv
+import io
 import re
 from pathlib import Path
 
@@ -24,7 +25,7 @@ def _read_rows(path: Path) -> list[list[str]]:
         text = path.read_text(encoding="utf-8-sig")
     except UnicodeDecodeError:  # older Excel exports
         text = path.read_text(encoding="cp1252")
-    return list(csv.reader(text.splitlines(keepends=True)))
+    return list(csv.reader(io.StringIO(text)))
 
 
 def _unique(header: list[str]) -> list[str]:
