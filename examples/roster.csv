@@ -1,18 +1,30 @@
-First Name,Last Name,Sex,DOB,Email,Sport
-Tyler,Brooks,M,3/4/2006,tbrooks@example.edu,basball
-  Maya ,Chen,f,2006-03-04,mchen@example.edu,womens bball
-MARCUS,RIVERA,Male,03-04-06,mrivera@example.edu,Mens soccer
-Jordan,Lee,M,,,vball
-Hannah,O'BRIEN,FEMALE,11/22/2005,hobrien@example.edu,softbal
-Sofia,Nguyen,,7/19/2007,sofia.nguyen@example,Women's Soccer
-Tyler,Brooks,M,3/4/2006,tbrooks@example.edu,basball
-Ethan,McDonald,male,2005-08-30,emcdonald@example.edu,Mens Water Polo
-olivia,  santos,F,1/15/2006,(osantos@example.edu),Rowing
-José,Ramírez,m,12-02-05,jramirez@example.edu,Track and Field
-Maya,Chen,F,9/9/2007,maya.chen@example.edu,vball
-DeShawn,Carter,M,2006-05-27,DCarter@Example.edu,mens basketbal
- maya,CHEN ,F,2006-03-04,MChen@example.edu ,Womens BBall
-Grace,Kim,Female,4/2/2007,gkim@example.edu,swiming & diving
-Liam,Walsh,M,10/31/2006,lwalsh@example.edu,Ultimate Frisbee
-PRIYA,PATEL,female,06-18-07,ppatel@example.edu,Tennis
-Noah,Van  Dyke,Male,2/28/2005,nvandyke@example.edu,x-country
+First Name,Last Name,Email Adress,DOB,Sex,Phone,Group,Role,Role2
+Tyler,Brooks,tbrooks@example.edu,3/4/2006,M,858-555-0101,MBB,,
+  Maya ,Chen,MChen@Example.edu ,2006-03-14,f,(858) 555-0102,wsoc,athlete,soccer??
+HANNAH,O'BRIEN,hobrien@example.edu,11/22/2005,FEMALE,1 858 555 0103,bball w,,
+Andre,Mitchell,amitchell@example.edu,"March 4, 2007",Male,8585550104,Men’s Basketball_Current,Player,
+Jordan,Lee,jlee@example.edu,2006-09-12,,858.555.0105,volleyball,,
+Sofia,Nguyen,snguyen@example.edu,7/19/2007,,,Women's Tennis,,
+Riley,Adams,radams@example.edu,2006-01-08,X,,Golf,,
+Marcus,Rivera,mrivera@example.edu,03-04-06,male,,track,,
+Grace,Kim,gkim@example.edu,4/25/2007,F,,multis,,
+Liam,Walsh,lwalsh@example.edu,10/31/2006,M,,bb,,
+Ethan,McDonald,emcdonald@example.edu,2005-08-30,M,555-0112,basball,,
+Olivia,Santos,osantos@example.edu,1/15/2006,F,,javelins,,
+Noah,Van  Dyke,nvandyke@example.edu,2/28/2005,M,,Ultimate Frisbee,,
+Diego,Morales,dmorales@example.edu,5/17/2006,Male,,WSOC,,
+Priya,PATEL,ppatel@example.edu,06-18-07,female,,Concussion_Current,,
+DeShawn,Carter,dcarter@example.edu,,M,858-555-0117,m xc,Runner,XC
+emma,de la cruz,(ecruz@example.edu),2006-12-01,W,+1 (858) 555-0118,cross country,,
+José,Ramírez,jramirez@example.edu,2016-05-02,m,,throws,,
+Chloe,Bennett,cbennett@example.edu,sometime in May,F,,womens sprints,,
+Lucas,Wright,lwright@gmial.com,12/9/2005,men,ask his mom,water polo,,
+Zoe,Park,zoe.park@example,8/8/2006,F,,softball,,
+Ben,Foster,,9/30/2005,M,,mcrew,,
+Ava,Torres,hobrien@example.edu,2/2/2007,F,,w swim,,
+Tyler,Brooks,tbrooks@example.edu,3/4/2006,M,858-555-0101,MBB,,
+ maya,CHEN,mchen@example.edu,3/14/2006,Female,8585550102,Womens Soccer,,
+Andre,Mitchell,andre.m@example.edu,3/4/2007,M,,mens bball,,
+Sam,,sam@example.edu,6/6/2006,M,,fencing,,
+Kayla,J0hnson,kjohnson@example.edu,25/12/2005,F,,Golf,,
+Isaac,Reed,ireed@example.edu,10/5/2006,M,,,,
