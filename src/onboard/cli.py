@@ -7,6 +7,7 @@ import typer
 
 from onboard.clean.pipeline import clean_roster
 from onboard.files import read_roster, read_sports, write_outputs
+from onboard.report import draft_email, summary
 
 app = typer.Typer(no_args_is_help=True)
 
@@ -34,10 +35,13 @@ def clean(
     try:
         athletes, ignored = read_roster(roster)
         result = clean_roster(athletes, read_sports(sports))
-        write_outputs(result, "Email draft coming soon.\n", out)
+        write_outputs(result, draft_email(result), out)
     except (ValueError, OSError) as error:
         typer.echo(f"Error: {error}", err=True)
         raise typer.Exit(1) from error
+    typer.echo(summary(result))
     if ignored:
         typer.echo(f"Ignored columns: {', '.join(ignored)}")
+    if result.incomplete or result.of_kind("flag"):
+        typer.echo("Fill in missing fields and check flagged rows before uploading ams_import.csv.")
     typer.echo(f"Wrote 4 files to {out}")
