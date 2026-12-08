@@ -1,17 +1,13 @@
 [project]
 name = "athlete-onboard"
-version = "0.1.0"
+version = "0.2.0"
 description = "Clean messy coach rosters into upload-ready athlete account files."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = [
-    "pandas>=3.1.2",
-    "rapidfuzz>=3.14.7",
-    "typer>=0.29.3",
-]
+dependencies = []
 
 [project.scripts]
-onboard = "onboard.cli:app"
+onboard = "onboard.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
