@@ -1,0 +1,116 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+$navy: #182B49;
+$blue: #00629B;
+$gold: #FFCD00;
+$text: #333333;
+$light: #F5F7FA;
+
+body {
+  color: $text;
+}
+
+// Header
+.page-header {
+  background-color: $navy;
+  background-image: linear-gradient(120deg, $navy, $blue);
+  border-bottom: 4px solid $gold;
+}
+
+.project-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-logo {
+  flex-shrink: 0;
+  height: 64px;
+  margin-right: 1.25rem;
+  filter: brightness(0) invert(1); // the logo file is black; show it in white on navy
+}
+
+.project-tagline {
+  opacity: 0.9;
+}
+
+.btn,
+.btn:hover {
+  color: $navy;
+  background-color: $gold;
+  border-color: $gold;
+}
+
+.btn:hover {
+  background-color: #FFDC4D;
+}
+
+// Content
+.main-content {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: bold;
+    color: $navy;
+  }
+
+  a {
+    color: $navy;
+    text-decoration: underline;
+
+    // Gold sits behind the navy text, since gold text on white is unreadable.
+    &:hover {
+      background-color: $gold;
+    }
+  }
+
+  code {
+    color: $navy;
+    background-color: $light;
+  }
+
+  pre,
+  .highlight pre {
+    color: $text;
+    background-color: $light;
+    border-left: 4px solid $gold;
+
+    > code {
+      color: $text;
+      background-color: transparent;
+    }
+  }
+
+  th {
+    color: #FFFFFF;
+    text-align: left;
+    background-color: $navy;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: $light;
+  }
+}
+
+.built-for {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  img {
+    height: 28px;
+    margin-left: 0.75rem;
+  }
+}
+
+.site-footer-disclaimer {
+  display: block;
+  font-size: 0.85rem;
+  color: #606C71;
+}

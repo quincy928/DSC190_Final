@@ -1,12 +1,22 @@
-# athlete-onboard
+---
+title: athlete-onboard
+---
 
 `onboard` is a command-line tool that turns a messy roster from a coach into a clean, upload-ready import file for Teamworks AMS.
+
+<p class="built-for">Built for Teamworks AMS <img src="assets/teamworks-logo.png" alt="Teamworks logo"></p>
 
 [View the code on GitHub](https://github.com/quincy928/DSC190_Final)
 
 ## The problem
 
-At UCSD Athletics, every new athlete needs accounts on several platforms. The information for those accounts comes from rosters that coaches put together, and no two look alike. Teams are abbreviated or misspelled ("MBB", "bball w", "basball"), sex is written as M, m, male or Male, dates come in several formats, emails are missing or invalid, and some athletes are listed twice.
+At UCSD Athletics, every new athlete needs accounts on several platforms. The information for those accounts comes from rosters that coaches put together, and no two look alike:
+
+- Teams are abbreviated or misspelled ("MBB", "bball w", "basball")
+- Sex is written as M, m, male or Male
+- Dates come in several formats
+- Emails are missing or invalid
+- Some athletes are listed twice
 
 Someone has to fix all of that by hand before creating accounts, then write back to the coach about what is missing. `onboard` does the cleanup in one command, assigns each athlete's AMS group and roles, keeps a record of every change and drafts the email.
 
@@ -26,17 +36,21 @@ uv run onboard clean roster.csv --out out/
 
 Add `--sender "Pat"` to change the name that signs the coach email. The default is Carter.
 
-| Roster column | Needed? |
-| --- | --- |
-| First name | Required |
-| Last name | Required |
-| Email Address | Required |
-| Sex | Required |
-| Group | Required |
-| Date of Birth | Optional |
-| Phone number | Optional |
+### Roster columns
 
-Common header variations work too, such as "Sport" or "Team" for Group and "DOB" for Date of Birth. Roles always come from the AMS group, so any Role columns in the roster are ignored.
+| Column | Required | Notes |
+| --- | --- | --- |
+| First name | Yes | |
+| Last name | Yes | |
+| Email Address | Yes | "Email" works too |
+| Sex | Yes | "Gender" works too |
+| Group | Yes | "Sport" or "Team" works too |
+| Date of Birth | No | "DOB" works too |
+| Phone number | No | "Phone" or "Cell" works too |
+
+Roles always come from the AMS group, so any Role columns in the roster are ignored.
+
+### Output files
 
 | File in `out/` | What it contains |
 | --- | --- |
@@ -57,7 +71,11 @@ It never guesses an athlete's sex from their name, and it never guesses a Track 
 
 ## Example
 
-The repo includes a [sample roster](https://github.com/quincy928/DSC190_Final/blob/main/examples/roster.csv) of made-up athletes. It starts like this:
+The repo includes a [sample roster](https://github.com/quincy928/DSC190_Final/blob/main/examples/roster.csv) of made-up athletes.
+
+### The roster
+
+It starts like this:
 
 ```
 First Name,Last Name,Email Adress,DOB,Sex,Phone,Group,Role,Role2
@@ -66,6 +84,8 @@ Tyler,Brooks,tbrooks@example.edu,3/4/2006,M,858-555-0101,MBB,,
 HANNAH,O'BRIEN,hobrien@example.edu,11/22/2005,FEMALE,1 858 555 0103,bball w,,
 Andre,Mitchell,amitchell@example.edu,"March 4, 2007",Male,8585550104,Men’s Basketball_Current,Player,
 ```
+
+### Terminal output
 
 Running `uv run onboard clean examples/roster.csv --out out/` prints:
 
@@ -77,6 +97,8 @@ Warnings:      9
 Fixes:        79
 Files written to out
 ```
+
+### Issues found
 
 From `issues.csv`:
 
@@ -92,6 +114,8 @@ row,athlete,field,level,message,suggested_fix
 23,Ben Foster,Email Address,ERROR,Email is blank,Ask the coach for the athlete's email
 25,Tyler Brooks,Row,FIX,Dropped exact duplicate of row 2,
 ```
+
+### Email to the coach
 
 From `coach_message.txt`:
 
