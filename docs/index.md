@@ -1,14 +1,14 @@
 # athlete-onboard
 
-`onboard` is a command-line tool that turns a messy roster from a coach into clean, upload-ready files for creating athlete accounts.
+`onboard` is a command-line tool that turns a messy roster from a coach into a clean, upload-ready import file for Teamworks AMS.
 
 [View the code on GitHub](https://github.com/quincy928/DSC190_Final)
 
 ## The problem
 
-At UCSD Athletics, every new athlete needs accounts on several platforms. The information for those accounts comes from rosters that coaches put together, and no two look alike. Sports are misspelled ("basball"), sex is written as M, m, male or Male, dates come in several formats, emails are missing or invalid, and some athletes are listed twice.
+At UCSD Athletics, every new athlete needs accounts on several platforms. The information for those accounts comes from rosters that coaches put together, and no two look alike. Teams are abbreviated or misspelled ("MBB", "bball w", "basball"), sex is written as M, m, male or Male, dates come in several formats, emails are missing or invalid, and some athletes are listed twice.
 
-Someone has to fix all of that by hand before creating accounts, then write back to the coach about what is missing. `onboard` does the cleanup in one command, keeps a record of every change and drafts the email.
+Someone has to fix all of that by hand before creating accounts, then write back to the coach about what is missing. `onboard` does the cleanup in one command, assigns each athlete's AMS group and roles, keeps a record of every change and drafts the email.
 
 ## Install
 
@@ -24,68 +24,95 @@ uv add "git+https://github.com/quincy928/DSC190_Final.git"
 uv run onboard clean roster.csv --out out/
 ```
 
-The roster needs first name and last name columns. Sex, date of birth, email and sport are read too, and common header variations such as "Gender" or "Birthday" work.
+Add `--sender "Pat"` to change the name that signs the coach email. The default is Carter.
+
+| Roster column | Needed? |
+| --- | --- |
+| First name | Required |
+| Last name | Required |
+| Email Address | Required |
+| Sex | Required |
+| Group | Required |
+| Date of Birth | Optional |
+| Phone number | Optional |
+
+Common header variations work too, such as "Sport" or "Team" for Group and "DOB" for Date of Birth. Roles always come from the AMS group, so any Role columns in the roster are ignored.
 
 | File in `out/` | What it contains |
 | --- | --- |
-| `cleaned_roster.csv` | The cleaned roster |
-| `ams_import.csv` | Teamworks AMS import file, with usernames and temporary passwords |
-| `changes.csv` | Every edit and flag, with the original value and the reason |
-| `email_draft.txt` | A reply to send the coach |
+| `cleaned.csv` | Rows that are ready to upload, with AMS groups and roles |
+| `needs_review.csv` | Original rows that have errors, and what the errors are |
+| `issues.csv` | Every error, warning and fix (only written if there are any) |
+| `coach_message.txt` | An email to send the coach |
 
-To use your own list of sports, add `--sports my_sports.txt`, with one sport per line.
+## How it decides
 
-The tool does not guess silently. A sport it can't match confidently stays as written and is flagged. An invalid email or unreadable date is left blank, with the original kept in `changes.csv`. Numeric dates are read as month/day/year.
+Every check has one of three results:
+
+- **Error:** the row can't be uploaded, so it goes to `needs_review.csv`. Examples are a blank email or a group that could mean two things.
+- **Warning:** the row is uploaded, but someone should confirm a detail. Examples are a missing date of birth or a best guess at a misspelled team.
+- **Fix:** the tool corrected the value itself, such as "f" to "Female".
+
+It never guesses an athlete's sex from their name, and it never guesses a Track & Field event group. The [validation rules](VALIDATION_RULES.md) list every check.
 
 ## Example
 
 The repo includes a [sample roster](https://github.com/quincy928/DSC190_Final/blob/main/examples/roster.csv) of made-up athletes. It starts like this:
 
 ```
-First Name,Last Name,Sex,DOB,Email,Sport
-Tyler,Brooks,M,3/4/2006,tbrooks@example.edu,basball
-  Maya ,Chen,f,2006-03-04,mchen@example.edu,womens bball
-MARCUS,RIVERA,Male,03-04-06,mrivera@example.edu,Mens soccer
-Jordan,Lee,M,,,vball
+First Name,Last Name,Email Adress,DOB,Sex,Phone,Group,Role,Role2
+Tyler,Brooks,tbrooks@example.edu,3/4/2006,M,858-555-0101,MBB,,
+  Maya ,Chen,MChen@Example.edu ,2006-03-14,f,(858) 555-0102,wsoc,athlete,soccer??
+HANNAH,O'BRIEN,hobrien@example.edu,11/22/2005,FEMALE,1 858 555 0103,bball w,,
+Andre,Mitchell,amitchell@example.edu,"March 4, 2007",Male,8585550104,Men’s Basketball_Current,Player,
 ```
 
 Running `uv run onboard clean examples/roster.csv --out out/` prints:
 
 ```
-Athletes processed:             15
-Changes made:                   45
-Athletes with missing fields:    2
-Duplicates removed:              2
-Flagged for review:              1
-Fill in missing fields and check flagged rows before uploading ams_import.csv.
-Wrote 4 files to out
+Rows in:      29
+Uploadable:   12
+Errors:       16
+Warnings:     10
+Fixes:        79
+Files written to out
 ```
 
-From `changes.csv`:
+From `issues.csv`:
 
 ```
-row,athlete,field,before,after,reason
-2,Tyler Brooks,sport,basball,Baseball,matched sport name
-4,Marcus Rivera,dob,03-04-06,2006-03-04,standardized date (read as month/day/year)
-5,Jordan Lee,sport,vball,Men's Volleyball,matched sport name (team chosen from athlete's sex)
-7,Sofia Nguyen,email,sofia.nguyen@example,,"invalid email, left blank"
-8,Tyler Brooks,row,Tyler Brooks,,duplicate of row 2
-16,Liam Walsh,sport,Ultimate Frisbee,Ultimate Frisbee,unrecognized sport
+row,athlete,field,level,message,suggested_fix
+3,Maya Chen,Role,FIX,"Ignored ""athlete, soccer??""; roles come from the group",
+4,Hannah O'Brien,Group,FIX,"Changed ""bball w"" to ""Women's Basketball_Current""",
+9,Marcus Rivera,Group,ERROR,"""track"" did not resolve to a group: No event group. Need sprints/jumps, throws, or distance.","Ask the coach. No event group. Need sprints/jumps, throws, or distance."
+12,Ethan McDonald,Group,WARNING,"""basball"" is not a known name, best guess is Baseball_Current (93% match)",Ask the coach to confirm Baseball
+15,Diego Morales,Date of Birth,FIX,"Changed ""5/17/2006"" to ""2006-05-17""",
+15,Diego Morales,Group,FIX,"Changed ""WSOC"" to ""Women's Soccer_Current""",
+15,Diego Morales,Sex,ERROR,Sex is Male but the group is Women's Soccer_Current,Confirm with the coach which is correct
+23,Ben Foster,Email Address,ERROR,Email is blank,Ask the coach for the athlete's email
+25,Tyler Brooks,Row,FIX,Dropped exact duplicate of row 2,
 ```
 
-From `email_draft.txt`:
+From `coach_message.txt`:
 
 ```
-I still need a few things from you:
-- Jordan Lee: missing date of birth, email
-- Sofia Nguyen: missing sex, email ("sofia.nguyen@example" doesn't look right)
+Hi Coach,
 
-Can you double-check these for me?
-- Liam Walsh: which team is "Ultimate Frisbee"?
+Thanks for sending the roster over! I went through 27 athletes and 12 are ready to upload.
 
-Just reply here whenever you get a chance and I'll fill in the rest.
+I tidied up 19 dates of birth, 22 sex entries, 6 phone numbers, 18 team names, 7 names and 2 emails along the way. I also dropped 2 duplicate rows.
+
+I can't add these athletes until I hear back from you:
+- Jordan Lee: I need their sex (Male or Female).
+- Marcus Rivera: Which team or event group is "track"? No event group. Need sprints/jumps, throws, or distance.
+- Diego Morales: Sex says Male but the team says "WSOC", which one is right?
+- Ben Foster: I need their email.
+
+These are good to go, but can you help me with a few details?
+- Ethan McDonald: Is "555-0112" the right phone number? I read "basball" as Baseball, is that right?
+- Lucas Wright: Is their email lwright@gmial.com, or did you mean lwright@gmail.com? Is "ask his mom" the right phone number?
 ```
 
 ## Future work
 
-The next step is to create accounts directly through the Teamworks AMS, VALD and Catapult APIs. Each platform would sit behind a shared adapter interface, with fake API backends for testing so the tool can run without real credentials.
+The next step is an `AmsExporter` that uses the `teamworksams` package to create accounts directly in AMS, generating usernames and passwords as it goes. After that, the same approach could extend to VALD and Catapult.

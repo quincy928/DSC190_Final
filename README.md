@@ -1,5 +1,5 @@
 # athlete-onboard
-`onboard` turns a messy roster CSV from a college coach into upload-ready files for creating athlete accounts in Teamworks AMS. It fixes misspelled sports, inconsistent sex values, mixed date formats, bad emails, stray whitespace and duplicate rows, which staff otherwise correct by hand. It logs every change and drafts a reply asking the coach for whatever is still missing.
+`onboard` turns a messy roster CSV from a college coach into an upload-ready import file for Teamworks AMS. It cleans up names, emails, dates and phone numbers, matches whatever the coach typed for a team ("MBB", "bball w", "basball") to the right AMS group, and fills in that group's roles. Rows that can't be uploaded go to a review list, and it drafts an email asking the coach for whatever is missing.
 ## Usage
 Install it into a uv project:
 
@@ -14,35 +14,34 @@ uv run onboard clean examples/roster.csv --out out/
 ```
 
 ```
-Athletes processed:             15
-Changes made:                   45
-Athletes with missing fields:    2
-Duplicates removed:              2
-Flagged for review:              1
-Fill in missing fields and check flagged rows before uploading ams_import.csv.
-Wrote 4 files to out
+Rows in:      29
+Uploadable:   12
+Errors:       16
+Warnings:     10
+Fixes:        79
+Files written to out
 ```
 
-This writes four files to `out/`:
+The roster needs first name, last name, email, sex and group (or sport) for each athlete. Date of birth and phone number are optional. The command writes these files to `out/`:
 
-- `cleaned_roster.csv`: the cleaned data
-- `ams_import.csv`: the AMS import file, with a username and temporary password for each athlete
-- `changes.csv`: every edit and flag, with the original value and the reason
-- `email_draft.txt`: a reply to the coach
+- `cleaned.csv`: the rows that are ready to upload, with AMS groups and roles
+- `needs_review.csv`: the original rows that have errors, and what the errors are
+- `issues.csv`: every error, warning and fix, with a suggested fix for each error and warning
+- `coach_message.txt`: an email to the coach
 
-An excerpt of `changes.csv` (`row` is the row number in the coach's spreadsheet):
-
-```
-row,athlete,field,before,after,reason
-2,Tyler Brooks,dob,3/4/2006,2006-03-04,standardized date (read as month/day/year)
-2,Tyler Brooks,sport,basball,Baseball,matched sport name
-16,Liam Walsh,sport,Ultimate Frisbee,Ultimate Frisbee,unrecognized sport
-```
-
-Use your own list of sports, a text file with one sport per line, instead of the built-in one:
+An excerpt of `issues.csv` (`row` is the row number in the coach's spreadsheet):
 
 ```
-uv run onboard clean roster.csv --out out/ --sports my_sports.txt
+row,athlete,field,level,message,suggested_fix
+2,Tyler Brooks,Group,FIX,"Changed ""MBB"" to ""Men's Basketball_Current""",
+12,Ethan McDonald,Group,WARNING,"""basball"" is not a known name, best guess is Baseball_Current (93% match)",Ask the coach to confirm Baseball
+23,Ben Foster,Email Address,ERROR,Email is blank,Ask the coach for the athlete's email
+```
+
+Sign the coach email with a different name (the default is Carter):
+
+```
+uv run onboard clean roster.csv --out out/ --sender "Pat"
 ```
 
 See all options:
