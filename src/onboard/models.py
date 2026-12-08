@@ -9,7 +9,7 @@ FIELD_LABELS = {
     "sex": "sex",
     "dob": "date of birth",
     "email": "email",
-    "sport": "sport",
+    "group": "group",
 }
 
 
@@ -23,9 +23,8 @@ class Athlete:
     sex: str = ""
     dob: str = ""
     email: str = ""
-    sport: str = ""
-    phone: str = ""
     group: str = ""
+    phone: str = ""
     roles: list[str] = field(default_factory=list)
 
     @property

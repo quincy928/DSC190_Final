@@ -5,8 +5,9 @@ from typing import Annotated
 
 import typer
 
+from onboard.ams_groups import load_tables
 from onboard.clean.pipeline import clean_roster
-from onboard.files import read_roster, read_sports, write_outputs
+from onboard.files import read_roster, write_outputs
 from onboard.report import draft_email, summary
 
 app = typer.Typer(no_args_is_help=True)
@@ -26,15 +27,11 @@ def clean(
     out: Annotated[
         Path, typer.Option(file_okay=False, help="Folder for the output files.")
     ] = Path("out"),
-    sports: Annotated[
-        Path | None,
-        typer.Option(exists=True, dir_okay=False, help="Custom sports list, one per line."),
-    ] = None,
 ) -> None:
     """Clean a roster and write the import file, change log and email draft."""
     try:
         athletes, ignored = read_roster(roster)
-        result = clean_roster(athletes, read_sports(sports))
+        result = clean_roster(athletes, load_tables())
         write_outputs(result, draft_email(result), out)
     except (ValueError, OSError) as error:
         typer.echo(f"Error: {error}", err=True)

@@ -5,7 +5,7 @@ from onboard.models import FIELD_LABELS, Change
 
 # How each kind of fix is described to a coach: (fields, singular, plural).
 FIX_GROUPS = [
-    ({"sport"}, "sport name", "sport names"),
+    ({"group"}, "group", "groups"),
     ({"first_name", "last_name"}, "name", "names"),
     ({"dob"}, "date of birth", "dates of birth"),
     ({"sex"}, "sex entry", "sex entries"),
@@ -53,7 +53,7 @@ def _missing_lines(result: CleanResult) -> list[str]:
 
 
 def _question(flag: Change) -> str:
-    if flag.field == "sport":
+    if flag.field == "group":
         return f'- {flag.athlete}: which team is "{flag.after}"?'
     other = flag.reason.removeprefix("possible duplicate of ")
     return f"- {flag.athlete}: is row {flag.row} the same person as {other}?"

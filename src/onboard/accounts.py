@@ -8,7 +8,7 @@ import unicodedata
 from onboard.models import Athlete
 
 AMS_COLUMNS = [
-    "first_name", "last_name", "username", "email", "dob", "password", "active", "sex", "sport",
+    "first_name", "last_name", "username", "email", "dob", "password", "active", "sex", "group",
 ]  # fmt: skip
 PASSWORD_LENGTH = 12
 # Letters and digits that are easy to misread (0/O, 1/l/I) are left out.
@@ -70,7 +70,7 @@ def ams_rows(athletes: list[Athlete]) -> list[dict[str, object]]:
             "password": make_password(),
             "active": True,
             "sex": athlete.sex,
-            "sport": athlete.sport,
+            "group": athlete.group,
         }
         for athlete, username in zip(athletes, make_usernames(athletes), strict=True)
     ]

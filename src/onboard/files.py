@@ -1,7 +1,6 @@
 """Read coach rosters and write the output CSV files."""
 
 import re
-from importlib.resources import files
 from pathlib import Path
 
 import pandas as pd
@@ -17,7 +16,7 @@ HEADERS = {
     "sex": {"sex", "gender"},
     "dob": {"dob", "dateofbirth", "birthdate", "birthday"},
     "email": {"email", "emailaddress"},
-    "sport": {"sport", "team"},
+    "group": {"group", "sport", "team"},
 }
 CHANGE_COLUMNS = ["row", "athlete", "field", "before", "after", "reason"]
 
@@ -50,16 +49,6 @@ def read_roster(path: Path) -> tuple[list[Athlete], list[str]]:
         for number, record in enumerate(table.to_dict("records"), start=2)
     ]
     return athletes, ignored
-
-
-def read_sports(path: Path | None = None) -> list[str]:
-    """Read one sport per line from `path`, or from the list shipped with the package."""
-    source = path or files("onboard") / "data" / "sports.txt"
-    lines = source.read_text(encoding="utf-8-sig").splitlines()
-    sports = [line.strip() for line in lines if line.strip()]
-    if not sports:
-        raise ValueError("the sports list is empty")
-    return sports
 
 
 def write_outputs(result: CleanResult, email: str, out: Path) -> None:

@@ -52,7 +52,7 @@ def test_email() -> None:
 
 
 def test_every_edit_is_logged_with_the_original_value() -> None:
-    raw = Athlete(2, "  Maya ", "Chen", "f", "2006-03-04", "mchen@example.edu", "Tennis")
+    raw = Athlete(2, "  Maya ", "Chen", "f", "2006-03-04", "mchen@example.edu", "MBB")
     athlete, changes = normalize_athlete(raw)
     assert (athlete.first_name, athlete.sex) == ("Maya", "Female")
     assert [(c.field, c.before, c.after) for c in changes] == [
