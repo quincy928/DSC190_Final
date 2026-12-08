@@ -7,8 +7,8 @@ import typer
 
 from onboard.ams_groups import load_tables
 from onboard.clean.pipeline import clean_roster
-from onboard.files import read_roster, write_outputs
-from onboard.report import draft_email, summary
+from onboard.files import read_roster
+from onboard.outputs import CsvExporter, uploadable
 
 app = typer.Typer(no_args_is_help=True)
 
@@ -28,17 +28,15 @@ def clean(
         Path, typer.Option(file_okay=False, help="Folder for the output files.")
     ] = Path("out"),
 ) -> None:
-    """Clean a roster and write the import file, change log and email draft."""
+    """Clean a roster and write the AMS import file."""
     try:
-        athletes, ignored = read_roster(roster)
-        result = clean_roster(athletes, load_tables())
-        write_outputs(result, draft_email(result), out)
+        athletes, issues = clean_roster(read_roster(roster), load_tables())
+        CsvExporter().export(athletes, issues, out)
     except (ValueError, OSError) as error:
         typer.echo(f"Error: {error}", err=True)
         raise typer.Exit(1) from error
-    typer.echo(summary(result))
-    if ignored:
-        typer.echo(f"Ignored columns: {', '.join(ignored)}")
-    if result.incomplete or result.of_kind("flag"):
-        typer.echo("Fill in missing fields and check flagged rows before uploading ams_import.csv.")
-    typer.echo(f"Wrote 4 files to {out}")
+    ready = uploadable(athletes, issues)
+    for issue in issues:
+        if issue.level == "ERROR":
+            typer.echo(f"{issue.athlete}: {issue.message}. {issue.suggested_fix}.")
+    typer.echo(f"Wrote {len(ready)} of {len(athletes)} athletes to {out / 'cleaned.csv'}")

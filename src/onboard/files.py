@@ -1,28 +1,26 @@
-"""Read coach rosters and write the output CSV files."""
+"""Read coach rosters."""
 
 import re
 from pathlib import Path
 
 import pandas as pd
 
-from onboard.accounts import AMS_COLUMNS, ams_rows
-from onboard.clean.pipeline import CleanResult
-from onboard.models import FIELD_LABELS, Athlete
+from onboard.models import Athlete
 
 # Accepted column headers, compared with case, spaces and punctuation removed.
 HEADERS = {
-    "first_name": {"firstname", "first", "fname"},
-    "last_name": {"lastname", "last", "lname", "surname"},
-    "sex": {"sex", "gender"},
-    "dob": {"dob", "dateofbirth", "birthdate", "birthday"},
-    "email": {"email", "emailaddress"},
-    "group": {"group", "sport", "team"},
+    "first_name": ("firstname", "first", "fname"),
+    "last_name": ("lastname", "last", "lname", "surname"),
+    "email": ("emailaddress", "emailadress", "email"),
+    "dob": ("dateofbirth", "dob", "birthdate", "birthday"),
+    "sex": ("sex", "gender"),
+    "phone": ("phonenumber", "phone", "cellphone", "cell", "mobile"),
+    "group": ("group", "sport", "team"),
 }
-CHANGE_COLUMNS = ["row", "athlete", "field", "before", "after", "reason"]
 
 
-def read_roster(path: Path) -> tuple[list[Athlete], list[str]]:
-    """Return the athletes in a roster CSV and any column names that were ignored."""
+def read_roster(path: Path) -> list[Athlete]:
+    """Return the athletes in a roster CSV, skipping blank rows."""
     options = {"dtype": str, "keep_default_na": False, "skip_blank_lines": False}
     try:
         table = pd.read_csv(path, encoding="utf-8-sig", index_col=False, **options)
@@ -30,36 +28,22 @@ def read_roster(path: Path) -> tuple[list[Athlete], list[str]]:
         table = pd.read_csv(path, encoding="cp1252", index_col=False, **options)
     table = table.fillna("")
 
-    columns: dict[str, str] = {}
-    ignored: list[str] = []
-    for column in table.columns:
-        key = re.sub(r"[^a-z]", "", column.lower())
-        field = next((name for name, accepted in HEADERS.items() if key in accepted), None)
-        if field and field not in columns:
-            columns[field] = column
-        else:
-            ignored.append(column)
-    absent = [FIELD_LABELS[name] for name in ("first_name", "last_name") if name not in columns]
-    if absent:
-        raise ValueError(f"no {' or '.join(absent)} column found in the header row")
-
-    # Row numbers match the spreadsheet: the header is row 1.
-    athletes = [
-        Athlete(row=number, **{field: record[column] for field, column in columns.items()})
+    keys = {re.sub(r"[^a-z0-9]", "", column.lower()): column for column in table.columns}
+    columns = {
+        field: next(keys[name] for name in names if name in keys)
+        for field, names in HEADERS.items()
+        if any(name in keys for name in names)
+    }
+    if "first_name" not in columns or "last_name" not in columns:
+        raise ValueError("the header row needs First name and Last name columns")
+    role_columns = [column for key, column in keys.items() if re.fullmatch(r"roles?\d*", key)]
+    return [
+        Athlete(
+            row=number,
+            roster_roles=[record[column] for column in role_columns],
+            original=record,
+            **{field: record[column] for field, column in columns.items()},
+        )
         for number, record in enumerate(table.to_dict("records"), start=2)
+        if any(value.strip() for value in record.values())
     ]
-    return athletes, ignored
-
-
-def write_outputs(result: CleanResult, email: str, out: Path) -> None:
-    """Write the cleaned roster, AMS import, change log and email draft to `out`."""
-    out.mkdir(parents=True, exist_ok=True)
-    cleaned = pd.DataFrame(result.athletes, columns=["row", *FIELD_LABELS])[list(FIELD_LABELS)]
-    changes = pd.DataFrame(result.changes, columns=[*CHANGE_COLUMNS, "kind"])[CHANGE_COLUMNS]
-    ams = pd.DataFrame(ams_rows(result.athletes), columns=AMS_COLUMNS)
-    # The BOM makes Excel show accented names correctly. The AMS file goes to an
-    # importer instead, where a BOM could corrupt the first column name.
-    cleaned.to_csv(out / "cleaned_roster.csv", index=False, encoding="utf-8-sig")
-    changes.to_csv(out / "changes.csv", index=False, encoding="utf-8-sig")
-    ams.to_csv(out / "ams_import.csv", index=False, encoding="utf-8")
-    (out / "email_draft.txt").write_text(email, encoding="utf-8")
