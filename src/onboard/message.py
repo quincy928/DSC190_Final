@@ -39,6 +39,11 @@ def _fix_summary(issues: list[Issue]) -> str:
     return " ".join(sentences)
 
 
+def _sentence(note: str) -> str:
+    note = note[0].upper() + note[1:]
+    return note if note[-1] in ".?" else note + "."
+
+
 def _notes(athletes: list[Athlete], issues: list[Issue]) -> list[str]:
     """Return one line per athlete with something to answer, errors before warnings."""
     lines = []
@@ -46,7 +51,7 @@ def _notes(athletes: list[Athlete], issues: list[Issue]) -> list[str]:
         mine = [issue for issue in issues if issue.row == athlete.row and issue.coach_note]
         mine.sort(key=lambda issue: issue.level != "ERROR")
         if mine:
-            lines.append(f"- {athlete.label}: " + "; ".join(issue.coach_note for issue in mine))
+            lines.append(f"- {athlete.label}: " + " ".join(_sentence(issue.coach_note) for issue in mine))
     return lines
 
 

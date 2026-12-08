@@ -23,7 +23,7 @@ def _group_problem(value: str, problem: str, reason: str) -> Issue:
     elif problem == "ambiguous":
         fix = f"Ask the coach. {reason}"
         # The "pick one by hand" part of a reason is for staff.
-        note = f'which team or event group is "{value}"? ({reason.split(" Pick ")[0].rstrip(".")})'
+        note = f'which team or event group is "{value}"? {reason.split(" Pick ")[0]}'
     elif problem == "track":
         fix = "Ask the coach for the event group"
         note = f'which event group is "{value}": sprints/jumps, throws or distance?'
