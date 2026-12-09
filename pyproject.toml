@@ -3,7 +3,7 @@ name = "athlete-onboard"
 version = "0.2.0"
 description = "Clean messy coach rosters into upload-ready athlete account files."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
