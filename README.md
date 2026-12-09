@@ -1,5 +1,7 @@
 # athlete-onboard
+
 `onboard` turns a messy roster CSV from a college coach into an upload-ready import file for Teamworks AMS. It cleans up names, emails, dates and phone numbers, matches whatever the coach typed for a team ("MBB", "bball w", "basball") to the right AMS group, and fills in that group's roles. Rows that can't be uploaded go to a review list, and it drafts an email asking the coach for whatever is missing.
+
 ## Usage
 Install it into a uv project:
 
