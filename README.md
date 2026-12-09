@@ -16,11 +16,12 @@ uv run onboard clean examples/roster.csv --out out/
 ```
 
 ```
-Rows in:      29
-Uploadable:   12
-Errors:       16
-Warnings:      9
-Fixes:        79
+Rows in:              29
+Duplicates removed:    2
+Uploadable:           12
+Errors:               16
+Warnings:              9
+Fixes:                79
 Files written to out
 ```
 

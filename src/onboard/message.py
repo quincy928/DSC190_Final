@@ -83,9 +83,10 @@ def summary(rows_in: int, athletes: list[Athlete], issues: list[Issue]) -> str:
     levels = Counter(issue.level for issue in issues)
     lines = [
         ("Rows in", rows_in),
+        ("Duplicates removed", sum(issue.field == "Row" for issue in issues)),
         ("Uploadable", len(uploadable(athletes, issues))),
         ("Errors", levels["ERROR"]),
         ("Warnings", levels["WARNING"]),
         ("Fixes", levels["FIX"]),
     ]
-    return "\n".join(f"{label + ':':<12}{value:>4}" for label, value in lines)
+    return "\n".join(f"{label + ':':<20}{value:>4}" for label, value in lines)

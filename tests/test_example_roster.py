@@ -100,3 +100,9 @@ def test_roster_without_names_fails_clearly(tmp_path: Path, capsys) -> None:
     roster.write_text("Email\na@example.edu\n", encoding="utf-8")
     assert main(["clean", str(roster), "--out", str(tmp_path / "out")]) == 1
     assert "First name" in capsys.readouterr().err
+
+
+def test_summary_rows_add_up(tmp_path: Path, capsys) -> None:
+    assert main(["clean", str(ROSTER), "--out", str(tmp_path)]) == 0
+    numbers = dict(line.rsplit(":", 1) for line in capsys.readouterr().out.splitlines() if ":" in line)
+    assert int(numbers["Rows in"]) - int(numbers["Duplicates removed"]) == 27
